@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Confirmation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+            margin: -20px -20px 30px -20px;
+        }
+        .application-title {
+            font-size: 26px;
+            margin: 0;
+            font-weight: 300;
+        }
+        .job-info {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #28a745;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #495057;
+            min-width: 140px;
+        }
+        .info-value {
+            color: #6c757d;
+            flex: 1;
+        }
+        .job-title {
+            color: #28a745;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        .company-name {
+            color: #495057;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-applied {
+            background-color: #e7f3ff;
+            color: #0066cc;
+        }
+        .status-under-review {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-accepted {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 14px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+        .success-icon {
+            font-size: 48px;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+        .job-description {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #e9ecef;
+        }
+        .section-title {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="success-icon">📋</div>
+            <h1 class="application-title">Application Submitted Successfully!</h1>
+            <p>We've received your job application</p>
+        </div>
+        
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h2>Thank you, <span style="color: #28a745;" th:text="${userName}">User Name</span>!</h2>
+            <p>Your application for the following position has been submitted successfully:</p>
+        </div>
+
+        <div class="job-info">
+            <h3 style="margin-top: 0;" class="section-title">Job Details</h3>
+            
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div class="job-title" th:text="${jobTitle}">Software Developer</div>
+                <div class="company-name" th:text="${companyName}">Tech Company Inc.</div>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Application ID:</span>
+                <span class="info-value" th:text="${applicationId}">#APP12345</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Location:</span>
+                <span class="info-value" th:text="${jobLocation}">New York, NY</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Job Type:</span>
+                <span class="info-value" th:text="${jobType}">Full-time</span>
+            </div>
+            
+            <div class="info-row" th:if="${salary != 'Not specified'}">
+                <span class="info-label">Salary:</span>
+                <span class="info-value" th:text="${salary}">$75,000</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Application Date:</span>
+                <span class="info-value" th:text="${applicationDate}">Jan 15, 2024 14:30</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Status:</span>
+                <span class="info-value">
+                    <span th:class="${'status status-' + #strings.toLowerCase(applicationStatus)}" 
+                          th:text="${applicationStatus}">APPLIED</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="job-description" th:if="${jobDescription}">
+            <h3 class="section-title">Job Description</h3>
+            <p th:text="${jobDescription}" style="color: #6c757d; margin-bottom: 15px;">Job description content...</p>
+            
+            <div th:if="${requiredSkills}">
+                <strong>Required Skills:</strong>
+                <p th:text="${requiredSkills}" style="color: #6c757d; margin-bottom: 10px;">Skills content...</p>
+            </div>
+            
+            <div th:if="${experienceRequired}">
+                <strong>Experience Required:</strong>
+                <p th:text="${experienceRequired}" style="color: #6c757d;">Experience content...</p>
+            </div>
+        </div>
+
+        <div style="background-color: #e7f3ff; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #0066cc;">
+            <h3 style="margin-top: 0; color: #0066cc;">What Happens Next?</h3>
+            <ul style="color: #495057; margin: 0;">
+                <li>Our hiring team will review your application</li>
+                <li>You'll receive updates on your application status via email</li>
+                <li>If selected, we'll contact you for an interview</li>
+                <li>Keep an eye on your email for further communications</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="#" class="button">View Application Status →</a>
+        </div>
+
+        <div class="footer">
+            <p><strong>Questions about your application?</strong></p>
+            <p>Contact us at <a th:href="'mailto:' + ${supportEmail}" th:text="${supportEmail}">support@jobportal.com</a></p>
+            <p>© 2024 Job Portal. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
